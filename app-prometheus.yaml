@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: app-prometheus
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: https://prometheus-community.github.io/helm-charts
+      chart: prometheus
+      targetRevision: 31.1.0
+      helm:
+        releaseName: prometheus
+        valueFiles:
+          - $values/prometheus/values.yaml
+    - repoURL: https://github.com/schinaid/web-page-deploy.git
+      targetRevision: HEAD
+      ref: values
+      #parameters:
+      #  - name: server.service.type
+      #    value: "LoadBalancer"
+  destination:
+    namespace: monitoramento
+    server: https://kubernetes.default.svc
+      
